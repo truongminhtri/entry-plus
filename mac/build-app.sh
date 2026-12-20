@@ -26,8 +26,9 @@ VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$PROJ" | head -1)
 echo "==> Entry Plus $VERSION for $RID"
 
 rm -rf "$OUT"
+# single file: loose .dll files keep their signature in extended attributes, which a zip can lose
 dotnet publish "$PROJ" -c Release -r "$RID" --self-contained true \
-    -p:PublishSingleFile=false -p:UseAppHost=true -p:PathMap="$ROOT=/src" -o "$PUB"
+    -p:PublishSingleFile=true -p:UseAppHost=true -p:PathMap="$ROOT=/src" -o "$PUB"
 
 echo "==> Bundle"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -106,7 +107,7 @@ PY
 
 echo "==> Ad hoc signature"
 codesign --force --deep --sign - "$APP"
-codesign --verify --deep "$APP"
+codesign --verify --deep --strict "$APP"
 
 echo "==> Zip"
 PKG="$OUT/package"
