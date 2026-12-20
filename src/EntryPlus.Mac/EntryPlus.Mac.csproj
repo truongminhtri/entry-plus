@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Entry Plus for macOS: the Windows Forms window of src/EntryPlus rewritten with Avalonia. The head-unit code
+    (src/EntryPlus/Core) is compiled from the very same files, unchanged, so every check and step is upstream's.
+    Build the .app with mac/build-app.sh.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <RootNamespace>EntryPlus</RootNamespace>
+    <AssemblyName>Entry-Plus</AssemblyName>
+    <Product>Entry Plus (unofficial Mac port)</Product>
+    <Authors>DeathWalkeR; Mac port by truongminhtri</Authors>
+    <Copyright>Copyright (c) 2026 DeathWalkeR</Copyright>
+    <!-- same version as the Windows build it is ported from (compared with the upstream releases) -->
+    <Version>1.0.6</Version>
+    <AssemblyVersion>1.0.6.0</AssemblyVersion>
+    <FileVersion>1.0.6.0</FileVersion>
+    <InformationalVersion>1.0.6</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <SatelliteResourceLanguages>en;it</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../EntryPlus/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../EntryPlus/Assets/EntryPlus.png" LogicalName="EntryPlus.png" />
+    <EmbeddedResource Include="../EntryPlus/Assets/aa_row_icon_63x54.png" LogicalName="aa_row_icon_63x54.png" />
+    <EmbeddedResource Include="../EntryPlus/Assets/aa_content_preview_549x484.png" LogicalName="aa_content_preview_549x484.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <!-- Same SSH library and version as the Windows build. -->
+    <PackageReference Include="SSH.NET" Version="2024.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Both advisories are about ScpClient only, which this program never uses (see src/EntryPlus/EntryPlus.csproj). -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-mggc-4xg6-vcxf" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-q939-rpr3-3284" />
+  </ItemGroup>
+
+</Project>
